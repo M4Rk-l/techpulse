@@ -7,6 +7,7 @@ All versions of TechPulse, newest first.
 - Removed the `lint` script, because `next lint` no longer exists in Next.js 16.
 - Next.js no longer edits `AGENTS.md` when the dev server starts.
 - Added the project plan files and the Claude Code safety settings.
+- `.gitignore` also excludes Vercel, personal Claude Code, log and editor files.
 
 ## v1.0.0
 - TechPulse dashboard: 5 sources, 4 categories, filters, search and sample data when a source has no key.

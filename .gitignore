@@ -17,3 +17,16 @@
 .DS_Store
 *.pem
 npm-debug.log*
+
+# Vercel local settings
+.vercel
+
+# Claude Code personal settings (the shared .claude/settings.json stays in Git)
+.claude/settings.local.json
+
+# logs
+*.log
+
+# editor and OS files
+.idea/
+Thumbs.db
