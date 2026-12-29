@@ -3,20 +3,20 @@
 Finish every stage with "Publishing a stage" in `AGENTS.md`.
 
 ## Before opening Claude Code (you)
-- [ ] `git --version` and `node -v` both print a version
-- [ ] Repository cloned with Git and plan files copied in (SETUP.md, parts 1 and 2)
-- [ ] Git name and email set (SETUP.md, part 3)
+- [x] `git --version` and `node -v` both print a version
+- [x] Repository cloned with Git and plan files copied in (SETUP.md, parts 1 and 2)
+- [x] Git name and email set (SETUP.md, part 3)
 - [ ] You can sign in to GitHub and Vercel
 - [x] Vercel is connected to the GitHub repository
 - [ ] Telegram account works, and its safety settings are on (SETUP.md, part 4)
 
 ## Stage 0: Maintenance (v1.0.1)
-- [ ] `npm install` and `npm run dev` work
-- [ ] Current state tagged `v1.0.0` and pushed
-- [ ] `.claude/settings.json` created from SETUP.md, part 5
-- [ ] Next.js updated: version 16.2.10 has critical security warnings. 16.5.3 was tested on this project: it builds and `npm audit` reports 0 problems. Use the newest 16.x.
-- [ ] `lint` script repaired: `next lint` no longer exists in Next.js 16. Use ESLint directly or remove the script.
-- [ ] Plan files and `CHANGELOG.md` committed
+- [x] `npm install` and `npm run dev` work
+- [x] Current state tagged `v1.0.0` and pushed
+- [x] `.claude/settings.json` created from SETUP.md, part 5
+- [x] Next.js updated: version 16.2.10 has critical security warnings. 16.5.3 was tested on this project: it builds and `npm audit` reports 0 problems. Use the newest 16.x.
+- [x] `lint` script repaired: `next lint` no longer exists in Next.js 16. Use ESLint directly or remove the script.
+- [x] Plan files and `CHANGELOG.md` committed
 - [ ] First push works, and the live site still works after the merge
 
 ## Stage 1: Database (v1.1.0)

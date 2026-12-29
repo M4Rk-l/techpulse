@@ -2,5 +2,11 @@
 
 All versions of TechPulse, newest first.
 
+## v1.0.1
+- Security: Next.js updated from 16.2.10 to 16.5.3, and helper packages updated. `npm audit` reports 0 problems.
+- Removed the `lint` script, because `next lint` no longer exists in Next.js 16.
+- Next.js no longer edits `AGENTS.md` when the dev server starts.
+- Added the project plan files and the Claude Code safety settings.
+
 ## v1.0.0
 - TechPulse dashboard: 5 sources, 4 categories, filters, search and sample data when a source has no key.
