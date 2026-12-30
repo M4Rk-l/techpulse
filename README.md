@@ -163,6 +163,26 @@ only, and never prefix it with `NEXT_PUBLIC_`.
 
 ---
 
+## The news collector
+
+`lib/collector.js` saves popular stories from the last 7 days into the
+database: Hacker News stories with more than 50 points, and Dev.to's top 100
+articles. It never saves sample data, running it again creates no duplicates,
+and it deletes stories older than 30 days.
+
+Vercel runs it once a day (see `vercel.json`) by calling
+`/api/cron/collect`. The call must carry `CRON_SECRET`, otherwise the answer
+is `401 Unauthorized`. Set `CRON_SECRET` to a long random string in Vercel.
+
+To run it on your computer, set `CRON_SECRET` in `.env.local`, start
+`npm run dev`, and in a second terminal run:
+
+```bash
+node --env-file=.env.local -e "fetch('http://localhost:3000/api/cron/collect',{headers:{authorization:'Bearer '+process.env.CRON_SECRET}}).then(r=>r.text()).then(console.log)"
+```
+
+---
+
 ## How it works under the hood
 
 - **All API calls happen on the server** (inside a Next.js Server
@@ -200,6 +220,7 @@ app/
   layout.js            root layout, loads global styles
   page.js              Server Component: fetches everything, renders <Dashboard>
   globals.css          Tailwind and a few custom styles
+  api/cron/collect/    the daily collector job
   icon.svg             browser tab icon
 lib/
   aggregate.js         fetches all 5 sources in parallel, keeps the last 7 days
@@ -208,6 +229,7 @@ lib/
   categoryStyles.js    category colors
   format.js            "3h ago" and "12.4k" formatting
   supabase.js          server-only database client
+  collector.js         saves popular stories to the database
   fetchers/
     newsapi.js, github.js, youtube.js, devto.js, hackernews.js
     mockData.js        sample-data generator
