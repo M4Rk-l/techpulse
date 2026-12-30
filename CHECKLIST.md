@@ -20,11 +20,11 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] First push works, and the live site still works after the merge
 
 ## Stage 1: Database (v1.1.0)
-- [ ] Supabase project created
-- [ ] SQL from PLAN.md run, including the `grant` line, and saved in `supabase/schema.sql`
-- [ ] Server-only Supabase client in `lib/supabase.js`
-- [ ] Test: a row can be written and read locally
-- [ ] README and `.env.local.example` updated
+- [x] Supabase project created
+- [x] SQL from PLAN.md run, including the `grant` line, and saved in `supabase/schema.sql`
+- [x] Server-only Supabase client in `lib/supabase.js`
+- [x] Test: a row can be written and read locally
+- [x] README and `.env.local.example` updated
 - [ ] Keys added in Vercel
 
 ## Stage 2: Collector (v1.2.0)
