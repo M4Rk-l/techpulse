@@ -115,6 +115,22 @@ key at all. They'll work the moment you run the app.
 
 ---
 
+## Database (Supabase)
+
+The news bot (still being built) stores stories in a free
+[Supabase](https://supabase.com) database. The dashboard does not need it yet.
+
+1. Create a free Supabase project.
+2. Open the **SQL Editor**, paste in `supabase/schema.sql` and run it once.
+3. In `.env.local`, set `SUPABASE_URL` (your project URL) and
+   `SUPABASE_SECRET_KEY` (**Settings > API Keys**, starts with `sb_secret_`).
+4. Run `npm run db:test`. It should end with `Database test passed.`
+
+The secret key can read and change the whole database. Use it on the server
+only, and never prefix it with `NEXT_PUBLIC_`.
+
+---
+
 ## How it works under the hood
 
 - **All API calls happen on the server** (inside a Next.js Server
