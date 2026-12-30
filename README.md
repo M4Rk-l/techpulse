@@ -200,6 +200,21 @@ so. Only public headlines are sent to Google.
 
 ---
 
+## Telegram bot (in progress)
+
+So far the bot only answers with a help line; `/news` comes next. It answers
+one account only, in a private chat.
+
+1. Create a bot with the official **@BotFather** and turn off groups
+   (`/setjoingroups`).
+2. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` in `.env.local`.
+3. Send `/start` to your bot, run `npm run telegram -- id`, and set
+   `TELEGRAM_ALLOWED_USER_ID`.
+4. Add the three values in Vercel and deploy.
+5. Run `npm run telegram -- webhook https://your-site.vercel.app`.
+
+---
+
 ## How it works under the hood
 
 - **All API calls happen on the server** (inside a Next.js Server
@@ -239,6 +254,7 @@ app/
   globals.css          Tailwind and a few custom styles
   api/cron/collect/    the daily collector job
   api/preview/         shows the reply text (development only)
+  api/bot/webhook/     receives Telegram messages
   icon.svg             browser tab icon
 lib/
   aggregate.js         fetches all 5 sources in parallel, keeps the last 7 days
@@ -252,6 +268,7 @@ lib/
   summarize.js         asks Gemini to choose and summarize
   reply.js             builds the message text
   newsReply.js         collect, choose, summarize
+  telegram.js          calls the Telegram Bot API
   fetchers/
     newsapi.js, github.js, youtube.js, devto.js, hackernews.js
     mockData.js        sample-data generator
@@ -265,6 +282,7 @@ components/
   Banner.js            "showing sample data" message
 scripts/
   db-test.mjs          database connection test
+  telegram-setup.mjs   shows your user ID and sets the webhook
 supabase/
   schema.sql           creates the database tables
 ```
