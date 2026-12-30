@@ -32,7 +32,7 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] Running it twice creates no duplicates and keeps `first_seen_at`
 - [x] No sample data in the table
 - [x] Protected daily job. Without the secret it answers 401
-- [ ] After the merge: the job ran once on the live site
+- [x] After the merge: the job ran once on the live site
 
 ## Stage 3: AI summary (v1.3.0)
 - [ ] Candidate selection (24 hours first time, then since last request, 7-day limit)
