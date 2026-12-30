@@ -25,7 +25,7 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] Server-only Supabase client in `lib/supabase.js`
 - [x] Test: a row can be written and read locally
 - [x] README and `.env.local.example` updated
-- [ ] Keys added in Vercel
+- [x] Keys added in Vercel
 
 ## Stage 2: Collector (v1.2.0)
 - [ ] `lib/collector.js` saves Hacker News and Dev.to stories
