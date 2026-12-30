@@ -183,6 +183,23 @@ node --env-file=.env.local -e "fetch('http://localhost:3000/api/cron/collect',{h
 
 ---
 
+## The news summary (AI)
+
+The reply picks stories you have not received yet: from the last 24 hours the
+first time, then everything saved since the previous reply, never older than
+7 days. Gemini chooses up to 5 and summarizes them. If nothing is big, it says
+so. Only public headlines are sent to Google.
+
+1. Create a free key at https://aistudio.google.com/apikey.
+2. In `.env.local` set `GEMINI_API_KEY`, `GEMINI_MODEL` and
+   `GEMINI_FALLBACK_MODEL` (see `.env.local.example`). If both models fail,
+   you get the top 5 titles and links.
+3. Run `npm run dev` and open http://localhost:3000/api/preview to read the
+   reply. Add `?send=1` to mark it as sent, so it is not repeated. This page
+   does not exist on the live site.
+
+---
+
 ## How it works under the hood
 
 - **All API calls happen on the server** (inside a Next.js Server
@@ -221,6 +238,7 @@ app/
   page.js              Server Component: fetches everything, renders <Dashboard>
   globals.css          Tailwind and a few custom styles
   api/cron/collect/    the daily collector job
+  api/preview/         shows the reply text (development only)
   icon.svg             browser tab icon
 lib/
   aggregate.js         fetches all 5 sources in parallel, keeps the last 7 days
@@ -230,6 +248,10 @@ lib/
   format.js            "3h ago" and "12.4k" formatting
   supabase.js          server-only database client
   collector.js         saves popular stories to the database
+  candidates.js        picks the stories not sent yet
+  summarize.js         asks Gemini to choose and summarize
+  reply.js             builds the message text
+  newsReply.js         collect, choose, summarize
   fetchers/
     newsapi.js, github.js, youtube.js, devto.js, hackernews.js
     mockData.js        sample-data generator

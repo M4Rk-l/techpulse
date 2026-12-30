@@ -35,11 +35,11 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] After the merge: the job ran once on the live site
 
 ## Stage 3: AI summary (v1.3.0)
-- [ ] Candidate selection (24 hours first time, then since last request, 7-day limit)
-- [ ] Two requests in a row do not repeat stories
-- [ ] AI picks up to 5 stories
-- [ ] Fallback works when the AI fails
-- [ ] Local preview route shows the reply text (development only)
+- [x] Candidate selection (24 hours first time, then since last request, 7-day limit)
+- [x] Two requests in a row do not repeat stories
+- [x] AI picks up to 5 stories
+- [x] Fallback works when the AI fails
+- [x] Local preview route shows the reply text (development only)
 
 ## Stage 4: Telegram (v1.4.0)
 Telegram must reach a public address, and Vercel preview links can be protected. So this stage has two merges.
