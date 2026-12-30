@@ -2,6 +2,11 @@
 
 All versions of TechPulse, newest first.
 
+## v1.3.0
+- Added the AI summary: chooses stories not sent before, and Gemini picks up to 5 and summarizes them.
+- A second Gemini model is tried if the first fails; if both fail, the top 5 titles and links are shown.
+- Added a development-only preview at `/api/preview`.
+
 ## v1.2.0
 - Added the news collector (`lib/collector.js`): saves popular Hacker News and Dev.to stories, without duplicates, and deletes stories older than 30 days.
 - Added a daily job at `/api/cron/collect` (05:00 UTC), protected by `CRON_SECRET`.
