@@ -53,11 +53,11 @@ Part A, connection:
 - [x] `/start` from your phone gets the help line
 
 Part B, answers:
-- [ ] `/news` returns the summary
-- [ ] A second `/news` right after does not repeat stories
-- [ ] A request without the secret is refused
-- [ ] Another Telegram account gets no answer
-- [ ] `/news` appears in the bot's command menu
+- [x] `/news` returns the summary
+- [x] A second `/news` right after does not repeat stories
+- [x] A request without the secret is refused
+- [x] Another Telegram account gets no answer
+- [x] `/news` appears in the bot's command menu
 
 ## Stage 5: Expand (v1.5.0)
 - [ ] GitHub source in the collector
