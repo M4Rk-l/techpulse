@@ -2,6 +2,10 @@
 
 All versions of TechPulse, newest first.
 
+## v1.1.0
+- Added the Supabase database: `supabase/schema.sql`, a server-only client in `lib/supabase.js` and `npm run db:test`. The dashboard does not use it yet.
+- README brought up to date with the code.
+
 ## v1.0.1
 - Security: Next.js updated from 16.2.10 to 16.5.3, and helper packages updated. `npm audit` reports 0 problems.
 - Removed the `lint` script, because `next lint` no longer exists in Next.js 16.

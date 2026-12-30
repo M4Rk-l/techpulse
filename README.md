@@ -8,36 +8,62 @@ YouTube-style card layout you can filter, sort, and search.
 Built with Next.js (App Router), React, Tailwind CSS, and plain
 JavaScript (no TypeScript).
 
+**Live site:** https://techpulse-drab-two.vercel.app/
+
+**Coming next:** a Telegram bot that sends a short summary of the big tech
+news when you ask. Its database is set up, but the bot is not built yet
+(see [PLAN.md](PLAN.md) and [CHANGELOG.md](CHANGELOG.md)).
+
+## Contents
+
+- [Features](#features)
+- [Getting started](#getting-started)
+- [Getting your API keys](#getting-your-api-keys)
+- [Database (Supabase)](#database-supabase)
+- [How it works under the hood](#how-it-works-under-the-hood)
+- [Project structure](#project-structure)
+- [Troubleshooting](#troubleshooting)
+
 ## Features
 
-- **5 sources:** NewsAPI, GitHub (trending repos), YouTube, Dev.to, Hacker News
+- **5 sources:** NewsAPI, GitHub (most-starred repos created in the last
+  7 days), YouTube, Dev.to and Hacker News
 - **Auto-categorization:** every item is tagged AI / Programming / IT &
-  Cybersecurity / Game Development by scanning its title & description
-  for keywords — nothing is manually tagged
+  Cybersecurity / Game Development by scanning its title and description
+  for keywords. Nothing is tagged by hand
 - **Filter by source and category** at the same time, from the top bar
   and sidebar
-- **Search** across every source and category at once, regardless of
-  your current filters
-- **Sort by Popular** (real GitHub stars / YouTube views) when you've
-  filtered down to exactly one of those two sources; otherwise it's
-  always Newest first
-- **"Load more" pagination**, 10-12 items per category to start
-- **Works even with zero setup:** if a key is missing or an API call
-  fails, that source automatically falls back to realistic sample data
-  and a banner tells you so
+- **Search** titles and descriptions across every source and category,
+  regardless of your current filters
+- **Sort by Popular** (GitHub stars or YouTube views) when you've filtered
+  to one of those two sources; otherwise it's always Newest first. The
+  sort buttons show on wide screens only
+- **Load more:** each category starts with 12 items (search starts with 24)
+- **Pulse strip:** four small bars in the header compare how many stories
+  each category got in the last 24 hours
+- **Works with no setup:** if a key is missing or an API call fails, that
+  source shows a few sample AI articles and a banner saying so
 
 ## Getting started
 
+You need [Node.js](https://nodejs.org) 22 or newer and Git.
+
 ```bash
+git clone https://github.com/M4Rk-l/techpulse.git
+cd techpulse
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. It'll work immediately, using sample
-data for any source you haven't added a key for yet.
+Then open http://localhost:3000. Dev.to and Hacker News work right away.
+The other sources show sample data until you add their keys.
 
-When you're ready to see real, live articles instead of samples, keep
-reading below.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the app for development |
+| `npm run build` | Build the production version |
+| `npm start` | Run the built version |
+| `npm run db:test` | Check the database connection |
 
 ---
 
@@ -75,7 +101,8 @@ are secrets, and they should never end up in a public repository
 
 1. Go to https://newsapi.org/register
 2. Fill in your email and create a password — no credit card required
-   for the free "Developer" plan.
+   for the free "Developer" plan. That plan is for development only, so
+   don't add this key to the live site.
 3. After signing up, your API key is shown right on your account page
    (also emailed to you).
 4. Copy it into `.env.local` as `NEWSAPI_KEY=...`
@@ -113,6 +140,27 @@ for a personal dashboard like this one.
 Nothing to do here — both of these are free, public APIs and need no
 key at all. They'll work the moment you run the app.
 
+### Keys on the live site
+
+`.env.local` stays on your computer. For the deployed site, add the same
+names in Vercel under **Environment Variables**, then redeploy.
+
+---
+
+## Database (Supabase)
+
+The news bot (still being built) stores stories in a free
+[Supabase](https://supabase.com) database. The dashboard does not need it yet.
+
+1. Create a free Supabase project.
+2. Open the **SQL Editor**, paste in `supabase/schema.sql` and run it once.
+3. In `.env.local`, set `SUPABASE_URL` (your project URL) and
+   `SUPABASE_SECRET_KEY` (**Settings > API Keys**, starts with `sb_secret_`).
+4. Run `npm run db:test`. It should end with `Database test passed.`
+
+The secret key can read and change the whole database. Use it on the server
+only, and never prefix it with `NEXT_PUBLIC_`.
+
 ---
 
 ## How it works under the hood
@@ -131,16 +179,13 @@ key at all. They'll work the moment you run the app.
   article passes through, guaranteeing the same shape everywhere:
   `title`, `description`, `url`, `image`, `publishedAt`, `source`,
   `category`, `popularityScore` (plus an internal `isMock` flag).
-- **Mock fallback:** `lib/fetchers/mockData.js` generates sample
-  articles per category whenever a real source is unavailable
-  (`lib/fetchers/*.js` each catch their own failures and fall back
-  independently) — 3 for AI, up to 10 for the other categories.
-  - Sample data is **hidden from the combined "All" sources view and
-    from search** — it only shows up once you filter the top bar down
-    to that specific source.
-  - `components/Banner.js` then appears right under that source's
-    article grid, telling you it's sample data and how to add a real
-    key. It won't appear anywhere else.
+- **Sample data:** when a source is unavailable, its fetcher in
+  `lib/fetchers/` returns 3 sample **AI** articles made by `mockData.js`.
+  The other categories get none.
+  - Sample data is hidden from the "All" view and from search. It only
+    shows when you filter to that specific source.
+  - `components/Banner.js` then appears under the articles and says it's
+    sample data.
 - **Hacker News images:** the HN API itself returns no article images,
   so each story shows the linked site's favicon instead (via a free,
   keyless favicon lookup), shown at its natural size rather than
@@ -152,26 +197,32 @@ key at all. They'll work the moment you run the app.
 
 ```
 app/
-  layout.js          root layout, loads global styles
-  page.js             Server Component: fetches everything, then renders <Dashboard>
-  globals.css          Tailwind + a couple of small custom styles
+  layout.js            root layout, loads global styles
+  page.js              Server Component: fetches everything, renders <Dashboard>
+  globals.css          Tailwind and a few custom styles
+  icon.svg             browser tab icon
 lib/
-  aggregate.js         fetches all 5 sources in parallel, applies the 7-day window
-  normalizeArticle.js   runtime schema enforcement
-  categorize.js         keyword-based auto-categorizer
-  categoryStyles.js     category -> Tailwind color mapping
-  format.js             relative-time / number formatting helpers
+  aggregate.js         fetches all 5 sources in parallel, keeps the last 7 days
+  normalizeArticle.js  gives every article the same shape
+  categorize.js        keyword-based categorizer
+  categoryStyles.js    category colors
+  format.js            "3h ago" and "12.4k" formatting
+  supabase.js          server-only database client
   fetchers/
     newsapi.js, github.js, youtube.js, devto.js, hackernews.js
-    mockData.js          shared sample-data generator
+    mockData.js        sample-data generator
 components/
-  Dashboard.js          client component: all filtering/sorting/pagination state
-  TopBar.js             source filter + search + sort control + pulse strip
-  Sidebar.js            category filter
-  ArticleGrid.js         a titled grid of cards + "Load more"
-  ArticleCard.js         a single article/video/repo card
-  Banner.js              "showing sample data" banner
-  PulseStrip.js          the small live-looking bar chart in the header
+  Dashboard.js         filtering, sorting and "Load more" state
+  TopBar.js            source filter, search and sort
+  PulseStrip.js        the four bars in the header
+  Sidebar.js           category filter
+  ArticleGrid.js       a titled grid of cards
+  ArticleCard.js       one article, video or repo
+  Banner.js            "showing sample data" message
+scripts/
+  db-test.mjs          database connection test
+supabase/
+  schema.sql           creates the database tables
 ```
 
 ## A note on "Sort by Popular"
@@ -181,3 +232,12 @@ in this app's data model — NewsAPI, Dev.to, and Hacker News don't. So
 the Popular sort option is only enabled once you've filtered the top
 bar down to exactly GitHub or exactly YouTube; otherwise the dashboard
 always sorts by Newest.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| A source shows sample articles | Check its key in `.env.local`, then restart `npm run dev` |
+| New articles don't appear | Sources are cached for 24 hours |
+| `SUPABASE_URL or SUPABASE_SECRET_KEY is not set` | Add both to `.env.local` (not `.env`) and save the file |
+| The database test fails on the first step | Check that you ran `supabase/schema.sql`, and that the project isn't paused |

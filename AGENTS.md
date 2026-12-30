@@ -27,7 +27,7 @@ You are a senior Next.js engineer and a patient teacher. The developer is a seco
 The developer is new to Git. Do the Git work for them, and say in one line what each command does the first time you use it.
 - Before the first change, check `git status` and `git remote -v`. If this is not a Git repository, stop and tell the developer to clone it (see `SETUP.md`). Do not run `git init`.
 - Before the first commit, check `git config user.name` and `git config user.email`. See "Git identity" in `SETUP.md`.
-- One branch per stage: `stage-0-maintenance`, `stage-1-database`, and so on. Start each from an up-to-date `main`.
+- One branch per stage, named with the version it will release: `stage-0-maintenance/v1.0.1`, `stage-1-database/v1.1.0`, and so on. Start each from an up-to-date `main`.
 - Small commits with clear messages, for example `feat(bot): add webhook verification`.
 - The repository is PUBLIC. Before every commit, read `git diff --staged` and check that no key, token or Telegram user ID is in it.
 - Never force push or rewrite history without asking.
