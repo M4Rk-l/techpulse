@@ -6,7 +6,7 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] `git --version` and `node -v` both print a version
 - [x] Repository cloned with Git and plan files copied in (SETUP.md, parts 1 and 2)
 - [x] Git name and email set (SETUP.md, part 3)
-- [ ] You can sign in to GitHub and Vercel
+- [x] You can sign in to GitHub and Vercel
 - [x] Vercel is connected to the GitHub repository
 - [ ] Telegram account works, and its safety settings are on (SETUP.md, part 4)
 
@@ -17,7 +17,7 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] Next.js updated: version 16.2.10 has critical security warnings. 16.5.3 was tested on this project: it builds and `npm audit` reports 0 problems. Use the newest 16.x.
 - [x] `lint` script repaired: `next lint` no longer exists in Next.js 16. Use ESLint directly or remove the script.
 - [x] Plan files and `CHANGELOG.md` committed
-- [ ] First push works, and the live site still works after the merge
+- [x] First push works, and the live site still works after the merge
 
 ## Stage 1: Database (v1.1.0)
 - [ ] Supabase project created
