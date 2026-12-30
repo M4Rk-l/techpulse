@@ -8,7 +8,7 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] Git name and email set (SETUP.md, part 3)
 - [x] You can sign in to GitHub and Vercel
 - [x] Vercel is connected to the GitHub repository
-- [ ] Telegram account works, and its safety settings are on (SETUP.md, part 4)
+- [x] Telegram account works, and its safety settings are on (SETUP.md, part 4)
 
 ## Stage 0: Maintenance (v1.0.1)
 - [x] `npm install` and `npm run dev` work
@@ -45,12 +45,12 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 Telegram must reach a public address, and Vercel preview links can be protected. So this stage has two merges.
 
 Part A, connection:
-- [ ] Bot created with the official @BotFather, and adding it to groups turned off (`/setjoingroups`)
-- [ ] `scripts/telegram-setup.mjs`: shows your user ID, then sets the webhook with its secret, and prints no token
-- [ ] Webhook with secret, sender and duplicate checks. It answers nobody while the keys are missing
-- [ ] Keys added in `.env.local` and in Vercel
-- [ ] Merged and live, webhook set to the live address
-- [ ] `/start` from your phone gets the help line
+- [x] Bot created with the official @BotFather, and adding it to groups turned off (`/setjoingroups`)
+- [x] `scripts/telegram-setup.mjs`: shows your user ID, then sets the webhook with its secret, and prints no token
+- [x] Webhook with secret, sender and duplicate checks. It answers nobody while the keys are missing
+- [x] Keys added in `.env.local` and in Vercel
+- [x] Merged and live, webhook set to the live address
+- [x] `/start` from your phone gets the help line
 
 Part B, answers:
 - [ ] `/news` returns the summary
