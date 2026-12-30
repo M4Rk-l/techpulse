@@ -2,6 +2,10 @@
 
 All versions of TechPulse, newest first.
 
+## v1.2.0
+- Added the news collector (`lib/collector.js`): saves popular Hacker News and Dev.to stories, without duplicates, and deletes stories older than 30 days.
+- Added a daily job at `/api/cron/collect` (05:00 UTC), protected by `CRON_SECRET`.
+
 ## v1.1.0
 - Added the Supabase database: `supabase/schema.sql`, a server-only client in `lib/supabase.js` and `npm run db:test`. The dashboard does not use it yet.
 - README brought up to date with the code.

@@ -28,10 +28,10 @@ Finish every stage with "Publishing a stage" in `AGENTS.md`.
 - [x] Keys added in Vercel
 
 ## Stage 2: Collector (v1.2.0)
-- [ ] `lib/collector.js` saves Hacker News and Dev.to stories
-- [ ] Running it twice creates no duplicates and keeps `first_seen_at`
-- [ ] No sample data in the table
-- [ ] Protected daily job. Without the secret it answers 401
+- [x] `lib/collector.js` saves Hacker News and Dev.to stories
+- [x] Running it twice creates no duplicates and keeps `first_seen_at`
+- [x] No sample data in the table
+- [x] Protected daily job. Without the secret it answers 401
 - [ ] After the merge: the job ran once on the live site
 
 ## Stage 3: AI summary (v1.3.0)
