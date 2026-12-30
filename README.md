@@ -10,9 +10,8 @@ JavaScript (no TypeScript).
 
 **Live site:** https://techpulse-drab-two.vercel.app/
 
-**Coming next:** a Telegram bot that sends a short summary of the big tech
-news when you ask. Its database is set up, but the bot is not built yet
-(see [PLAN.md](PLAN.md) and [CHANGELOG.md](CHANGELOG.md)).
+**Telegram bot:** send `/news` and get a short summary of the big tech news
+since you last asked (see [Telegram bot](#telegram-bot)).
 
 ## Contents
 
@@ -149,7 +148,7 @@ names in Vercel under **Environment Variables**, then redeploy.
 
 ## Database (Supabase)
 
-The news bot (still being built) stores stories in a free
+The news bot stores stories in a free
 [Supabase](https://supabase.com) database. The dashboard does not need it yet.
 
 1. Create a free Supabase project.
@@ -200,10 +199,11 @@ so. Only public headlines are sent to Google.
 
 ---
 
-## Telegram bot (in progress)
+## Telegram bot
 
-So far the bot only answers with a help line; `/news` comes next. It answers
-one account only, in a private chat.
+Send `/news` (or `news`) and the bot collects the newest stories and replies
+with up to 5 you have not received yet. Any other text gets a short help line.
+It answers one account only, in a private chat, and never messages first.
 
 1. Create a bot with the official **@BotFather** and turn off groups
    (`/setjoingroups`).
@@ -212,6 +212,10 @@ one account only, in a private chat.
    `TELEGRAM_ALLOWED_USER_ID`.
 4. Add the three values in Vercel and deploy.
 5. Run `npm run telegram -- webhook https://your-site.vercel.app`.
+6. Run `npm run telegram -- commands` to add `/news` to the bot's menu.
+
+The live site also needs the Supabase and Gemini variables. Bot chats are not
+end-to-end encrypted, so don't send the bot anything private.
 
 ---
 

@@ -3,6 +3,7 @@
 //   npm run telegram -- id                 shows your user ID (before the webhook)
 //   npm run telegram -- webhook <address>  tells Telegram where to send messages
 //   npm run telegram -- info               shows the current webhook state
+//   npm run telegram -- commands           adds /news to the bot's menu
 import { callTelegram } from "../lib/telegram.js";
 
 const [command, address] = process.argv.slice(2);
@@ -45,10 +46,17 @@ async function showInfo() {
   console.log("Last delivery error:", info.last_error_message || "none");
 }
 
-const commands = { id: showId, webhook: setWebhook, info: showInfo };
+async function setMenu() {
+  await callTelegram("setMyCommands", {
+    commands: [{ command: "news", description: "The latest big tech news" }],
+  });
+  console.log("Menu set: /news");
+}
+
+const commands = { id: showId, webhook: setWebhook, info: showInfo, commands: setMenu };
 
 try {
-  if (!commands[command]) throw new Error("use: id, webhook <address> or info");
+  if (!commands[command]) throw new Error("use: id, webhook <address>, info or commands");
   await commands[command]();
 } catch (error) {
   console.error(error.message);

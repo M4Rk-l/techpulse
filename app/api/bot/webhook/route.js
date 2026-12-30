@@ -1,6 +1,7 @@
 // Telegram sends every message for the bot to this address.
 import { timingSafeEqual } from "node:crypto";
 import { after } from "next/server";
+import { buildNewsReply, markDelivered } from "@/lib/newsReply";
 import { getSupabase } from "@/lib/supabase";
 import { callTelegram } from "@/lib/telegram";
 
@@ -28,11 +29,49 @@ async function claimUpdate(updateId) {
   return data.length === 1;
 }
 
-async function answer(chatId) {
+const TRY_AGAIN = "Something went wrong. Please try /news again in a minute.";
+
+// "/news", "news" and "/news@your_bot" all count.
+const isNewsRequest = (text) => /^\/?news(@\w+)?$/i.test(text.trim());
+
+function send(chatId, text) {
+  return callTelegram("sendMessage", {
+    chat_id: chatId,
+    text,
+    link_preview_options: { is_disabled: true },
+  });
+}
+
+// Shows "typing..." until stopped. Telegram drops it after 5 seconds.
+function showTyping(chatId) {
+  const tick = () =>
+    callTelegram("sendChatAction", { chat_id: chatId, action: "typing" }).catch((error) =>
+      console.error(`bot: ${error.message}`)
+    );
+  tick();
+  const timer = setInterval(tick, 4000);
+  return () => clearInterval(timer);
+}
+
+async function sendNews(chatId) {
+  const stopTyping = showTyping(chatId);
   try {
-    await callTelegram("sendMessage", { chat_id: chatId, text: HELP });
+    const { text, cutoff } = await buildNewsReply();
+    await send(chatId, text);
+    // Saved only after the message really went out, so nothing gets lost.
+    await markDelivered(cutoff);
+  } finally {
+    stopTyping();
+  }
+}
+
+async function answer(chatId, text) {
+  try {
+    if (isNewsRequest(text)) await sendNews(chatId);
+    else await send(chatId, HELP);
   } catch (error) {
     console.error(`bot: ${error.message}`);
+    await send(chatId, TRY_AGAIN).catch((e) => console.error(`bot: ${e.message}`));
   }
 }
 
@@ -73,6 +112,6 @@ export async function POST(request) {
   }
 
   // Reply to Telegram right away, then do the work.
-  after(() => answer(message.chat.id));
+  after(() => answer(message.chat.id, message.text));
   return ok();
 }
